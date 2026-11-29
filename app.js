@@ -54,7 +54,7 @@ class TokenStudio extends HTMLElement {
         {
           .layout 
           {
-            grid-template-column: 1fr;
+            grid-template-columns: 1fr;
           }
         }
 
@@ -158,6 +158,35 @@ class TokenStudio extends HTMLElement {
           align-items: center;
           margin-top: var(--gap);
         }
+
+        button:hover {
+          opacity: 0.85;
+        }
+
+        input[type="range"]{
+          width: 100%;
+          accent-color: var(--primary);
+          cursor: pointer;
+        }
+
+        input[type="color"]{
+          width: 100%;
+          height: 36px;
+          border: 0;
+          padding: 0;
+          background: none;
+          cursor: pointer;
+        }
+
+        .preview-title{
+          font-size: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          opacity: 0.6;
+          marigin-bottom: 10px;
+        }
+
+        
 
       </style>
 
