@@ -20,7 +20,7 @@ const DEFAULTS = {
 const FONTS = {
   sans: 'system-ui, sans-serif',
   serif: 'Georgia, serif',
-  mono: 'monosspace'
+  mono: 'monospace'
 };
 
 const STORE_KEY = 'dts-themes';
@@ -63,9 +63,9 @@ const lum = (hex) => [1, 3, 5]
 
 const randHex = () => '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6,'0');
 
-const shade = (hex, amt) => '#' + [1,3,5]
-  .map((i) => parseInt(hex.slice(i, i+2), 16)+ amt)
-  .map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(1, '0'))
+const shade = (hex, amt) => '#' + [1, 3, 5]
+  .map((i) => parseInt(hex.slice(i, i + 2), 16) + amt)
+  .map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0'))
   .join('');
 
 
@@ -96,7 +96,7 @@ class TokenStudio extends HTMLElement {
           max-width: 1020px;
           margin: 0 auto;
           padding: 32px 24px;
-          font-family: system-ui sans-serif;
+          font-family: system-ui, sans-serif;
           background: var(--bg);
           color: var(--text);
         }
@@ -300,7 +300,7 @@ class TokenStudio extends HTMLElement {
           text-transform: uppercase;
           letter-spacing: 0.08em;
           opacity: 0.6;
-          marigin-bottom: 10px;
+          margin-bottom: 10px;
         }
 
         .alert{
@@ -425,13 +425,6 @@ class TokenStudio extends HTMLElement {
             </label>
           </div>
 
-          // <div class = "row">
-          //   <input type="text" id = "theme-name" placeholder="Your theme name...">
-          //   <button id= "save-btn" class="active">Save</button>
-          // </div>
-
-
-
           <div id = "p-presets" hidden>
             <div class = "grid">
               <button data-preset="midnight">Midnight</button>
@@ -465,7 +458,7 @@ class TokenStudio extends HTMLElement {
           <div class="preview-title">Live Preview</div>
           <div class="card">
             <span class="tag">Badge</span>
-            <strong>Card Title</strong>
+            <h3>Card Title</h3>
             <span>Preview updates live as you tweak tokens.</span>
           </div>
 
