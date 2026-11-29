@@ -4,7 +4,8 @@ const DEFAULTS = {
   surface: '#111827',
   text: '#e2e4e8',
   radius: '10',
-  gap: '14'
+  gap: '14',
+  pad: '14'
 };
 
 const lum = (hex) => [1, 3, 5]
@@ -12,6 +13,12 @@ const lum = (hex) => [1, 3, 5]
   .reduce((sum, c) => sum + c, 0) / 3;
 
 const randHex = () => '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6,'0');
+
+const shade = (hex, amt) => '#' + [1,3,5]
+  .map((i) => parseInt(hex.slice(i, i+2), 16)+ amt)
+  .map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(1, '0'))
+  .join('');
+  
 
 class TokenStudio extends HTMLElement {
   constructor() {
