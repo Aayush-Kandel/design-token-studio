@@ -59,7 +59,7 @@ const getSaved = () => JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
 
 const lum = (hex) => [1, 3, 5]
   .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-  .reduce((sum, c) => sum + c, 0) / 3;
+  .reduce((sum, c, idx) => sum + c * [0.3, 0.6, 0.1][idx], 0);
 
 const randHex = () => '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6,'0');
 
@@ -81,6 +81,8 @@ class TokenStudio extends HTMLElement {
     const s = this.shadowRoot;
     s.innerHTML = `
       <style>
+        * { box-sizing: border-box; }
+
         :host {
           --primary: #3774d6;
           --primary-fg: #ffffff;
@@ -267,6 +269,15 @@ class TokenStudio extends HTMLElement {
 
         button:hover {
           opacity: 0.85;
+        }
+
+        button:focus-visible, input:focus-visible, select:focus-visible {
+          outline: 2px solid var(--primary);
+          outline-offset: 2px;
+        }
+
+        select {
+          background: var(--bg);
         }
 
         input[type="range"]{
@@ -560,6 +571,10 @@ class TokenStudio extends HTMLElement {
       name && this.saveTheme(name);
     };
 
+    s.getElementById('theme-name').onkeydown = (e) => {
+      e.key === 'Enter' && s.getElementById('save-btn').click();
+    };
+
     this.renderSaved();
     this.syncInputs();
   }
@@ -613,6 +628,8 @@ class TokenStudio extends HTMLElement {
 
     ['primary', 'bg', 'surface', 'text'].forEach((k) => this.style.setProperty(`--${k}`, d[k]));
     document.body.style.background = d.bg;
+    document.body.style.margin = '0';
+    
     this.style.setProperty('--primary-fg', fg);
     this.style.setProperty('--radius', d.radius + 'px');
     this.style.setProperty('--gap', d.gap + 'px');
