@@ -355,6 +355,16 @@ class TokenStudio extends HTMLElement {
       this.syncInputs();
     };
 
+    s.querySelectorAll('.shade').forEach((box) =>{
+      box.onclick = () => {
+        navigator.clipboard.writeText(box.dataset.hex);
+        box.textContent = 'Copied!';
+        setTimeout(() => {
+          box.textContent = box.dataset.hex;
+        }, 800);
+      };
+    });
+
     this.syncInputs();
   }
 
@@ -375,6 +385,7 @@ class TokenStudio extends HTMLElement {
     this.style.setProperty('--primary-fg', fg);
     this.style.setProperty('--radius', d.radius + 'px');
     this.style.setProperty('--gap', d.gap + 'px');
+    this.style.setProperty('--pad', d.pad + 'px');
 
     const [l1, l2] = [lum(d.text), lum(d.bg)];
     const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
@@ -385,11 +396,21 @@ class TokenStudio extends HTMLElement {
     badge.style.background = ['#dc2626', '#ca8a04', '#16a34a', '#16a34a'][score];
     badge.style.color = '#fff';
 
+    const boxes = s.querySelectorAll('.shade');
+    [60, 30, 0, -30, -60].forEach((amt, i) => {
+      const hex = shade(d.primary, amt);
+      boxes[i].dataset.hex = hex;
+      boxes[i].style.background = hex;
+      boxes[i].style.color = ['#000', '#fff'][Number(lum(hex) < 0.5)];
+      boxes[i].textContent = hex;
+    });
+
     s.getElementById('rad-num').textContent = d.radius;
     s.getElementById('gap-num').textContent = d.gap;
-    
+    s.getElementById('pad-num').textContent = d.pad;
+
     const formats = {
-      css: `:root{
+      css: `:root {
   --primary: ${d.primary};
   --primary-fg: ${fg};
   --bg: ${d.bg};
@@ -397,8 +418,8 @@ class TokenStudio extends HTMLElement {
   --text: ${d.text};
   --radius: ${d.radius}px;
   --gap: ${d.gap}px;
+  --pad: ${d.pad}px;
 }`,
-
       json: JSON.stringify({
         primary: d.primary,
         primaryFg: fg,
@@ -406,7 +427,8 @@ class TokenStudio extends HTMLElement {
         surface: d.surface,
         text: d.text,
         radius: d.radius + 'px',
-        gap: d.gap + 'px'
+        gap: d.gap + 'px',
+        pad: d.pad + 'px'
       }, null, 2),
       tw: `@theme {
   --color-primary: ${d.primary};
@@ -416,8 +438,8 @@ class TokenStudio extends HTMLElement {
   --color-text: ${d.text};
   --radius-base: ${d.radius}px;
   --spacing-gap: ${d.gap}px;
+  --spacing-pad: ${d.pad}px;
 }`
-
     };
     s.getElementById('css-out').textContent = formats[this.fmt];
 
