@@ -5,7 +5,17 @@ const DEFAULTS = {
   text: '#e2e4e8',
   radius: '10',
   gap: '14',
-  pad: '14'
+  pad: '14',
+  fontSize: '16',
+  scale: '1.25',
+  lineHeight: '1.5',
+  font: 'sans'
+};
+
+const FONTS = {
+  sans: 'system-ui, sans-serif',
+  serif: 'Georgia, serif',
+  mono: 'monosspace'
 };
 
 const lum = (hex) => [1, 3, 5]
@@ -72,7 +82,8 @@ class TokenStudio extends HTMLElement {
         }
 
         nav { 
-          display: flex; 
+          display: flex;
+          flex-wrap: wrap;
           gap: 8px; 
           margin-bottom: 20px;
         }
@@ -151,13 +162,25 @@ class TokenStudio extends HTMLElement {
 
         .ghost { border-color: transparent; }
 
-        input[type = "text"] {
-          flex:1;
-          padding:8px ;
+        input[type="text"], select {
+          flex: 1;
+          padding: 8px;
           border-radius: var(--radius);
           border: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
           background: var(--surface);
           color: inherit;
+          font: inherit;
+        }
+
+        .preview{
+          font-family: var(--font, system-ui, sans-serif);
+          font-size: var(--font-size, 16px);
+          line-height: var(--line-height, 1.5);
+        }
+
+        .preview h3{
+          margin:0;
+          font-size: calc(var(--font-size, 16px) * var(--scale, 1.25));
         }
 
         .contrast {
@@ -225,6 +248,7 @@ class TokenStudio extends HTMLElement {
       <nav>
         <button id="b-palette" class="active">Palette</button>
         <button id="b-layout">Layout</button>
+        <button id="b-type">Type</button>
         <button id="b-export">Export</button>
         <button id="random-btn">Randomize</button>
         <button id="reset-btn">Reset</button>
@@ -269,6 +293,28 @@ class TokenStudio extends HTMLElement {
 
           </div>
 
+          <div id = "p-type" class = "grid" hidden>
+            <label class = "card"><span>Font Size (<span id="fs-num">16</span>px)</span>
+              <input type="range" id="fontSize" min="14" max="20" value="16">
+            </label>
+
+            <label class="card"><span>Heading Scale (<span id="scale-num">1.25</span>x)</span>
+              <input type="range" id="scale" min="1.15" max="1.5" step="0.05" value="1.25">
+            </label>
+
+            <label class="card"><span>Line Height (<span id="lh-num">1.5</span>)</span>
+              <input type="range" id="lineHeight" min="1.2" max="2.0" step="0.1" value="1.5">
+            </label>
+
+            <label class = "card"><span>Font Family</span>
+              <select id = "font">
+                <option value="sans">Sans-serif</option>
+                <option value="serif">Serif</option>
+                <option value="mono">Monospace</option>
+              </select>
+            </label>
+          </div>
+
           <div id="p-export" class="card" hidden>
             <div class="export-bar">
               <div class="tabs">
@@ -282,7 +328,7 @@ class TokenStudio extends HTMLElement {
           </div>
         </div>
 
-        <div>
+        <div class="preview">
           <div class="preview-title">Live Preview</div>
           <div class="card">
             <span class="tag">Badge</span>
@@ -306,8 +352,8 @@ class TokenStudio extends HTMLElement {
       </div>
     `;
 
-    const panels = [s.getElementById('p-palette'), s.getElementById('p-layout'), s.getElementById('p-export')];
-    const buttons = [s.getElementById('b-palette'), s.getElementById('b-layout'), s.getElementById('b-export')];
+    const panels = [s.getElementById('p-palette'), s.getElementById('p-layout'), s.getElementById('p-type'), s.getElementById('p-export')];
+    const buttons = [s.getElementById('b-palette'), s.getElementById('b-layout'), s.getElementById('b-type'), s.getElementById('b-export')];
 
     buttons.forEach((btn, idx) => {
       btn.onclick = () => {
@@ -386,6 +432,10 @@ class TokenStudio extends HTMLElement {
     this.style.setProperty('--radius', d.radius + 'px');
     this.style.setProperty('--gap', d.gap + 'px');
     this.style.setProperty('--pad', d.pad + 'px');
+    this.style.setProperty('--font-size', d.fontSize + 'px');
+    this.style.setProperty('--scale', d.scale);
+    this.style.setProperty('--line-height', d.lineHeight);
+    this.style.setProperty('--font', FONTS[d.font]);
 
     const [l1, l2] = [lum(d.text), lum(d.bg)];
     const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
@@ -408,6 +458,9 @@ class TokenStudio extends HTMLElement {
     s.getElementById('rad-num').textContent = d.radius;
     s.getElementById('gap-num').textContent = d.gap;
     s.getElementById('pad-num').textContent = d.pad;
+    s.getElementById('fs-num').textContent = d.fontSize;
+    s.getElementById('scale-num').textContent = d.scale;
+    s.getElementById('lh-num').textContent = d.lineHeight;
 
     const formats = {
       css: `:root {
