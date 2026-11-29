@@ -474,8 +474,23 @@ class TokenStudio extends HTMLElement {
       </div>
     `;
 
-    const panels = [s.getElementById('p-palette'), s.getElementById('p-layout'), s.getElementById('p-type'), s.getElementById('p-shadow'), s.getElementById('p-export')];
-    const buttons = [s.getElementById('b-palette'), s.getElementById('b-layout'), s.getElementById('b-type'), s.getElementById('b-shadow'), s.getElementById('b-export')];
+    const panels = [
+      s.getElementById('p-palette'), 
+      s.getElementById('p-layout'), 
+      s.getElementById('p-type'), 
+      s.getElementById('p-shadow'), 
+      s.getElementById('p-presets'), 
+      s.getElementById('p-export')
+    ];
+
+    const buttons = [
+      s.getElementById('b-palette'), 
+      s.getElementById('b-layout'), 
+      s.getElementById('b-type'), 
+      s.getElementById('b-shadow'), 
+      s.getElementById('b-presets'), 
+      s.getElementById('b-export')
+    ];
 
     buttons.forEach((btn, idx) => {
       btn.onclick = () => {
@@ -533,6 +548,19 @@ class TokenStudio extends HTMLElement {
       };
     });
 
+    s.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.onclick = () => {
+        Object.assign(this.data, PRESETS[btn.dataset.preset]);
+        this.syncInputs();
+      };
+    });
+
+    s.getElementById('save-btn').onclick = () => {
+      const name = s.getElementById('theme-name').value.trim();
+      name && this.saveTheme(name);
+    };
+
+    this.renderSaved();
     this.syncInputs();
   }
 
@@ -540,7 +568,42 @@ class TokenStudio extends HTMLElement {
     Object.entries(this.data).forEach(([id, val]) => {
       this.shadowRoot.getElementById(id).value = val;
     });
-  this.updateUI();
+    this.updateUI();
+  }
+
+  saveTheme(name) {
+    const saved = getSaved();
+    saved[name] = {...this.data};
+    localStorage.setItem(STORE_KEY, JSON.stringify(saved));
+    this.shadowRoot.getElementById('theme-name').value = '';
+    this.renderSaved();
+  }
+
+  renderSaved() {
+    const saved = getSaved();
+    const list = this.shadowRoot.getElementById('saved-list');
+
+    list.innerHTML = Object.keys(saved).map((name) => `
+      <div class = "saved-item">
+        <button data-load="${name}">${name}</button>
+        <button class="del-btn" data-del="${name}">x</button>
+      </div>
+    `).join('') || '<span class="muted">No saved themes yet.</span>';
+
+    list.querySelectorAll('[data-load]').forEach((btn) => {
+      btn.onclick = () => {
+        this.data = { ...DEFAULTS, ...saved[btn.dataset.load] };
+        this.syncInputs();
+      };
+    });
+
+    list.querySelectorAll('[data-del]').forEach((btn) => {
+      btn.onclick = () => {
+        delete saved[btn.dataset.del];
+        localStorage.setItem(STORE_KEY, JSON.stringify(saved));
+        this.renderSaved();
+      };
+    });
   }
 
   updateUI() {
