@@ -205,62 +205,67 @@ class TokenStudio extends HTMLElement {
         <button id="reset-btn">Reset</button>
       </nav>
 
-      <div id="p-palette">
-        <div class="grid">
-          <label class="card">Primary <input type="color" id="primary"></label>
-          <label class="card">Background <input type="color" id="bg"></label>
-          <label class="card">Surface <input type="color" id="surface"></label>
-          <label class="card">Text <input type="color" id="text"></label>
-        </div>
+      <div class="layout">
+        <div>
+          <div id="p-palette">
+            <div class="grid">
+              <label class="card">Primary <input type="color" id="primary"></label>
+              <label class="card">Background <input type="color" id="bg"></label>
+              <label class="card">Surface <input type="color" id="surface"></label>
+              <label class="card">Text <input type="color" id="text"></label>
+            </div>
 
-        <div class = "card contrast">
-          <span>Contrast (Text/Bg)</span>
-          <span id = "contrast-badge" class = "tag"></span>
-        </div>
-      </div>
-
-      <div id="p-layout" class="grid" hidden>
-        <label class="card"><span>Radius (<span id="rad-num">10</span>px)</span>
-          <input type="range" id="radius" min="0" max="32" value="10">
-        </label>
-
-        <label class="card"><span>Gap (<span id="gap-num">14</span>px)</span>
-          <input type="range" id="gap" min="4" max="48" value="14">
-        </label>
-      </div>
-
-      <div id="p-export" class="card" hidden>
-        <div class="export-bar">
-          <div class="tabs">
-            <button data-fmt="css" class="active">CSS</button>
-            <button data-fmt="json">JSON</button>
-            <button data-fmt="tw">Tailwind</button>
+            <div class="card contrast">
+              <span>Contrast (Text / Bg)</span>
+              <span id="contrast-badge" class="tag"></span>
+            </div>
           </div>
-          <button id="copy-btn">Copy</button>
+
+          <div id="p-layout" class="grid" hidden>
+            <label class="card"><span>Radius (<span id="rad-num">10</span>px)</span>
+              <input type="range" id="radius" min="0" max="32" value="10">
+            </label>
+
+            <label class="card"><span>Gap (<span id="gap-num">14</span>px)</span>
+              <input type="range" id="gap" min="4" max="48" value="14">
+            </label>
+          </div>
+
+          <div id="p-export" class="card" hidden>
+            <div class="export-bar">
+              <div class="tabs">
+                <button data-fmt="css" class="active">CSS</button>
+                <button data-fmt="json">JSON</button>
+                <button data-fmt="tw">Tailwind</button>
+              </div>
+              <button id="copy-btn">Copy</button>
+            </div>
+            <pre id="css-out"></pre>
+          </div>
         </div>
-        <pre id="css-out"></pre>
+
+        <div>
+          <div class="preview-title">Live Preview</div>
+          <div class="card">
+            <span class="tag">Badge</span>
+            <strong>Card Title</strong>
+            <span>Preview updates live as you tweak tokens.</span>
+          </div>
+
+          <div class="row">
+            <button class="active">Primary</button>
+            <button>Secondary</button>
+            <button class="ghost">Ghost</button>
+          </div>
+
+          <div class="row">
+            <input type="text" placeholder="Type something...">
+            <button class="active">Send</button>
+          </div>
+
+          <div class="alert">Alert: Check border, tint, and text contrast.</div>
+        </div>
       </div>
-
-      <hr>
-        <div class = "card">
-          <span class = "tag">Badge</span>
-          <strong>Card Title</strong>
-          <span>Preview updates live!</span>
-        </div>
-
-        <div class = "row">
-          <button class = "active">Primary</button>
-          <button>Secondary</button>
-          <button class = "ghost">Ghost</button>
-        </div>
-
-        <div class = "row">
-          <input type = "text" placeholder="Typing..?">
-          <button class = "active">Send</button>
-        </div>
-
-        <div class = "row card">Alert: Check border and contrast.
-        </div>
     `;
 
     const panels = [s.getElementById('p-palette'), s.getElementById('p-layout'), s.getElementById('p-export')];
