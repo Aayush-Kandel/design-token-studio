@@ -26,22 +26,23 @@ class TokenStudio extends HTMLElement {
     s.innerHTML = `
       <style>
         :host {
-          --primary: #3b82f6;
+          --primary: #3774d6;
           --primary-fg: #ffffff;
-          --bg: #111827;
+          --bg: #050608;
           --surface: #111827;
-          --text: #f3f4f6;
+          --text: #e2e4e8;
           --radius: 10px;
           --gap: 14px;
           display: block;
-          max-width: 760px;
-          margin: 40px auto;
-          padding: 24px;
-          font-family: sans-serif;
+          max-width: 1020px;
+          margin: 0 auto;
+          padding: 32px 24px;
+          font-family: system-ui sans-serif;
           background: var(--bg);
           color: var(--text);
-          border-radius: var(--radius);
         }
+
+        
 
         [hidden]{
           display:none !important;
@@ -277,6 +278,7 @@ class TokenStudio extends HTMLElement {
     const fg = ['#000000', '#ffffff'][Number(lum(d.primary) < 0.5)];
 
     ['primary', 'bg', 'surface', 'text'].forEach((k) => this.style.setProperty(`--${k}`, d[k]));
+    document.body.style.background = d.bg;
     this.style.setProperty('--primary-fg', fg);
     this.style.setProperty('--radius', d.radius + 'px');
     this.style.setProperty('--gap', d.gap + 'px');
