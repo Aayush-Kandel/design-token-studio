@@ -18,7 +18,7 @@ const shade = (hex, amt) => '#' + [1,3,5]
   .map((i) => parseInt(hex.slice(i, i+2), 16)+ amt)
   .map((v) => Math.max(0, Math.min(255, v)).toString(16).padStart(1, '0'))
   .join('');
-  
+
 
 class TokenStudio extends HTMLElement {
   constructor() {
@@ -40,6 +40,7 @@ class TokenStudio extends HTMLElement {
           --text: #e2e4e8;
           --radius: 10px;
           --gap: 14px;
+          --pad: 14px;
           display: block;
           max-width: 1020px;
           margin: 0 auto;
@@ -98,7 +99,7 @@ class TokenStudio extends HTMLElement {
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--gap); }
 
         .card {
-          padding: 14px;
+          padding: var(--pad);
           background: var(--surface);
           border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
           border-radius: var(--radius);
@@ -196,10 +197,12 @@ class TokenStudio extends HTMLElement {
         .alert{
           margin-top: var(--gap);
           padding: 12px 14px;
-          border-radius: var(--priamry);
+          border-radius: var(--radius);
           border: 1px solid var(--primary);
           background: color-mix(in srgb, var(--primary) 15%, var(--surface));
         }
+
+        
 
       </style>
 
