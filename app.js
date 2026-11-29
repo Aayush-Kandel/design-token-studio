@@ -189,7 +189,9 @@ class TokenStudio extends HTMLElement {
         .alert{
           margin-top: var(--gap);
           padding: 12px 14px;
-          
+          border-radius: var(--priamry);
+          border: 1px solid var(--primary);
+          background: color-mix(in srgb, var(--primary) 15%, var(--surface));
         }
 
       </style>
