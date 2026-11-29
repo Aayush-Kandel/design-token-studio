@@ -9,7 +9,12 @@ const DEFAULTS = {
   fontSize: '16',
   scale: '1.25',
   lineHeight: '1.5',
-  font: 'sans'
+  font: 'sans',
+  shadowX: '0',
+  shadowY: '6',
+  shadowBlur: '16',
+  shadowAlpha: '0.3',
+  border: '1'
 };
 
 const FONTS = {
@@ -183,6 +188,15 @@ class TokenStudio extends HTMLElement {
           font-size: calc(var(--font-size, 16px) * var(--scale, 1.25));
         }
 
+        .preview .card {
+          border-width: var(--border, 1px);
+          box-shadow: var(--shadow, none);
+        }
+
+        .preview .alert {
+          border-width: var(--border, 1px);
+        }
+
         .contrast {
           flex-direction: row;
           justify-content: space-between;
@@ -249,6 +263,7 @@ class TokenStudio extends HTMLElement {
         <button id="b-palette" class="active">Palette</button>
         <button id="b-layout">Layout</button>
         <button id="b-type">Type</button>
+        <button id="b-shadow">Shadows</button>
         <button id="b-export">Export</button>
         <button id="random-btn">Randomize</button>
         <button id="reset-btn">Reset</button>
@@ -315,6 +330,28 @@ class TokenStudio extends HTMLElement {
             </label>
           </div>
 
+          <div id="p-shadow" class="grid" hidden>
+            <label class = "card"><span>Shadow X (<span id="sx-num">0</span>px)</span>
+              <input type="range" id="shadowX" min = "-20" max = "20" value="0">
+            </label>
+ 
+            <label class="card"><span>Shadow Y (<span id="sy-num">6</span>px)</span>
+              <input type="range" id="shadowY" min="-20" max="20" value="6">
+            </label>
+
+            <label class="card"><span>Blur (<span id="sb-num">16</span>px)</span>
+              <input type="range" id="shadowBlur" min="0" max="48" value="16">
+            </label>
+
+            <label class = "card"><span>Opacity (<span id="sa-num">0.3</span>)</span>
+              <input type="range" id="shadowAlpha" min="0" max="1" step="0.05" value="0.3">
+            </label>
+
+            <label class="card"><span>Border (<span id="bd-num">1</span>px)</span>
+              <input type="range" id="border" min="0" max="6" value="1">
+            </label>
+          </div>
+
           <div id="p-export" class="card" hidden>
             <div class="export-bar">
               <div class="tabs">
@@ -352,8 +389,8 @@ class TokenStudio extends HTMLElement {
       </div>
     `;
 
-    const panels = [s.getElementById('p-palette'), s.getElementById('p-layout'), s.getElementById('p-type'), s.getElementById('p-export')];
-    const buttons = [s.getElementById('b-palette'), s.getElementById('b-layout'), s.getElementById('b-type'), s.getElementById('b-export')];
+    const panels = [s.getElementById('p-palette'), s.getElementById('p-layout'), s.getElementById('p-type'), s.getElementById('p-shadow'), s.getElementById('p-export')];
+    const buttons = [s.getElementById('b-palette'), s.getElementById('b-layout'), s.getElementById('b-type'), s.getElementById('b-shadow'), s.getElementById('b-export')];
 
     buttons.forEach((btn, idx) => {
       btn.onclick = () => {
@@ -435,7 +472,11 @@ class TokenStudio extends HTMLElement {
     this.style.setProperty('--font-size', d.fontSize + 'px');
     this.style.setProperty('--scale', d.scale);
     this.style.setProperty('--line-height', d.lineHeight);
+    
+    const shadow = `${d.shadowX}px ${d.shadowY}px ${d.shadowBlur}px rgba(0, 0, 0, ${d.shadowAlpha})`;
     this.style.setProperty('--font', FONTS[d.font]);
+    this.style.setProperty('--shadow', shadow);
+    this.style.setProperty('--border', d.border + 'px');
 
     const [l1, l2] = [lum(d.text), lum(d.bg)];
     const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
@@ -461,6 +502,11 @@ class TokenStudio extends HTMLElement {
     s.getElementById('fs-num').textContent = d.fontSize;
     s.getElementById('scale-num').textContent = d.scale;
     s.getElementById('lh-num').textContent = d.lineHeight;
+    s.getElementById('sx-num').textContent = d.shadowX;
+    s.getElementById('sy-num').textContent = d.shadowY;
+    s.getElementById('sb-num').textContent = d.shadowBlur;
+    s.getElementById('sa-num').textContent = d.shadowAlpha;
+    s.getElementById('bd-num').textContent = d.border;
 
     const formats = {
       css: `:root {
@@ -472,6 +518,12 @@ class TokenStudio extends HTMLElement {
   --radius: ${d.radius}px;
   --gap: ${d.gap}px;
   --pad: ${d.pad}px;
+  --font-size: ${d.fontSize}px;
+  --scale: ${d.scale};
+  --line-height: ${d.lineHeight};
+  --font: ${FONTS[d.font]};
+  --shadow: ${shadow};
+  --border: ${d.border}px;
 }`,
       json: JSON.stringify({
         primary: d.primary,
@@ -481,7 +533,13 @@ class TokenStudio extends HTMLElement {
         text: d.text,
         radius: d.radius + 'px',
         gap: d.gap + 'px',
-        pad: d.pad + 'px'
+        pad: d.pad + 'px',
+        fontSize: d.fontSize + 'px',
+        scale: d.scale,
+        lineHeight: d.lineHeight,
+        font: FONTS[d.font],
+        shadow,
+        border: d.border + 'px'
       }, null, 2),
       tw: `@theme {
   --color-primary: ${d.primary};
@@ -492,6 +550,11 @@ class TokenStudio extends HTMLElement {
   --radius-base: ${d.radius}px;
   --spacing-gap: ${d.gap}px;
   --spacing-pad: ${d.pad}px;
+  --text-base: ${d.fontSize}px;
+  --leading-base: ${d.lineHeight};
+  --font-main: ${FONTS[d.font]};
+  --shadow-card: ${shadow};
+  --border-width: ${d.border}px;
 }`
     };
     s.getElementById('css-out').textContent = formats[this.fmt];
