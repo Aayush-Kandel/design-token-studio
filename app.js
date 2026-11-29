@@ -42,7 +42,22 @@ class TokenStudio extends HTMLElement {
           color: var(--text);
         }
 
-        
+        .layout
+        {
+          display: grid;
+          grid-template-columns: 1.1fr 0.9fr;
+          gap: 24px;
+          align-items: start;
+        }
+
+        @media (max-width: 760px)
+        {
+          .layout 
+          {
+            grid-template-column: 1fr;
+          }
+        }
+
 
         [hidden]{
           display:none !important;
