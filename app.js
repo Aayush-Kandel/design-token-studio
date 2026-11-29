@@ -202,7 +202,22 @@ class TokenStudio extends HTMLElement {
           background: color-mix(in srgb, var(--primary) 15%, var(--surface));
         }
 
-        
+        .shades{
+          display:grid;
+          grid-template-columns: repeat(5,1fr);
+          gap:6px;
+          margin-top: var(--gap);
+        }
+
+        .shade{
+          padding: 14px 4px;
+          border-radius: calc(var(--radius) * 0.75);
+          font-size:11px;
+          font-family: monospace;
+          text-align: center;
+          cursor: pointer;
+          user-select: none;
+        }
 
       </style>
 
@@ -229,6 +244,14 @@ class TokenStudio extends HTMLElement {
               <span>Contrast (Text / Bg)</span>
               <span id="contrast-badge" class="tag"></span>
             </div>
+
+            <div class="shades">
+              <div class="shade"></div>
+              <div class="shade"></div>
+              <div class="shade"></div>
+              <div class="shade"></div>
+              <div class="shade"></div>
+            </div>
           </div>
 
           <div id="p-layout" class="grid" hidden>
@@ -239,6 +262,11 @@ class TokenStudio extends HTMLElement {
             <label class="card"><span>Gap (<span id="gap-num">14</span>px)</span>
               <input type="range" id="gap" min="4" max="48" value="14">
             </label>
+
+            <label class = "card"><span>Padding (<span id="pad-num">14</span>px)</span>
+              <input type="range" id="pad" min="8" max="32" value="14">
+            </label>
+
           </div>
 
           <div id="p-export" class="card" hidden>
