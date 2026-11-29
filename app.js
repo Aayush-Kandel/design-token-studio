@@ -23,6 +23,40 @@ const FONTS = {
   mono: 'monosspace'
 };
 
+const STORE_KEY = 'dts-themes';
+
+const PRESETS = {
+  midnight: {
+    primary: '#3774d6', 
+    bg: '#050608', 
+    surface: '#111827', 
+    text: '#e2e4e8' 
+  },
+  
+  paper: {
+    primary: '#2563eb', 
+    bg: '#f8fafc', 
+    surface: '#ffffff', 
+    text: '#0f172a'
+  },
+
+  forest: {
+    primary: '#22c55e', 
+    bg: '#07110b', 
+    surface: '#0f2217', 
+    text: '#e2f5e9'
+  },
+
+  sunset:{
+    primary: '#f59e0b', 
+    bg: '#160b09', 
+    surface: '#261510', 
+    text: '#fdf2ec'
+  }
+};
+
+const getSaved = () => JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+
 const lum = (hex) => [1, 3, 5]
   .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
   .reduce((sum, c) => sum + c, 0) / 3;
@@ -196,6 +230,8 @@ class TokenStudio extends HTMLElement {
         .preview .alert {
           border-width: var(--border, 1px);
         }
+
+        .saved-list{}
 
         .contrast {
           flex-direction: row;
