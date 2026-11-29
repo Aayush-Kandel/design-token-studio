@@ -231,7 +231,32 @@ class TokenStudio extends HTMLElement {
           border-width: var(--border, 1px);
         }
 
-        .saved-list{}
+        .saved-list{
+          display: flex;
+          flex-direction: column;
+          gap:8px;
+          margin-top: var(--gap);
+        }
+
+        .saved-item {
+          display: flex;
+          gap: 8px;
+        }
+
+        .saved-item button:first-child {
+          flex:1;
+          text-align: left;
+        }
+
+        .del-btn {
+          border-color: #dc2626;
+          color: #dc2626;
+        }
+
+        .muted {
+          opacity: 0.6;
+          font-size: 13px;
+        }
 
         .contrast {
           flex-direction: row;
@@ -300,6 +325,7 @@ class TokenStudio extends HTMLElement {
         <button id="b-layout">Layout</button>
         <button id="b-type">Type</button>
         <button id="b-shadow">Shadows</button>
+        <button id="b-presets">Presets</button>
         <button id="b-export">Export</button>
         <button id="random-btn">Randomize</button>
         <button id="reset-btn">Reset</button>
@@ -386,6 +412,29 @@ class TokenStudio extends HTMLElement {
             <label class="card"><span>Border (<span id="bd-num">1</span>px)</span>
               <input type="range" id="border" min="0" max="6" value="1">
             </label>
+          </div>
+
+          // <div class = "row">
+          //   <input type="text" id = "theme-name" placeholder="Your theme name...">
+          //   <button id= "save-btn" class="active">Save</button>
+          // </div>
+
+
+
+          <div id = "p-presets" hidden>
+            <div class = "grid">
+              <button data-preset="midnight">Midnight</button>
+              <button data-preset="paper">Paper Light</button>
+              <button data-preset="forest">Forest</button>
+              <button data-preset="sunset">Sunset</button>
+            </div>
+
+            <div class="row">
+              <input type="text" id = "theme-name" placeholder="Your theme name...">
+              <button id= "save-btn" class="active">Save</button>
+            </div>
+
+            <div id="saved-list" class="saved-list"></div>
           </div>
 
           <div id="p-export" class="card" hidden>
