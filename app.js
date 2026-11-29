@@ -186,7 +186,11 @@ class TokenStudio extends HTMLElement {
           marigin-bottom: 10px;
         }
 
-        
+        .alert{
+          margin-top: var(--gap);
+          padding: 12px 14px;
+          
+        }
 
       </style>
 
