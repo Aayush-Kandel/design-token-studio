@@ -233,10 +233,10 @@ class TokenStudio extends HTMLElement {
     const fmtBtns = s.querySelectorAll('[data-fmt]');
     fmtBtns.forEach((btn) => {
       btn.onclick = () => {
-        this.fmt = btn.CDATA_SECTION_NODE.fmt;
+        this.fmt = btn.dataset.fmt;
         fmtBtns.forEach((b) => {
-          b.className = ['', 'active',][Number(b === btn)]; 
-        })
+          b.className = ['', 'active'][Number(b === btn)];
+        });
         this.updateUI();
       };
     });
@@ -295,14 +295,14 @@ class TokenStudio extends HTMLElement {
     
     const formats = {
       css: `:root{
-      --primary: ${d.primary};
-      --primary-fg: ${fg};
-      --bg: ${d.bg};
-      --surface: ${d.surface};
-      --text: ${d.text};
-      --radius: ${d.radius}px;
-      --gap: ${d.gap}px;
-      }`,
+  --primary: ${d.primary};
+  --primary-fg: ${fg};
+  --bg: ${d.bg};
+  --surface: ${d.surface};
+  --text: ${d.text};
+  --radius: ${d.radius}px;
+  --gap: ${d.gap}px;
+}`,
 
       json: JSON.stringify({
         primary: d.primary,
@@ -314,14 +314,14 @@ class TokenStudio extends HTMLElement {
         gap: d.gap + 'px'
       }, null, 2),
       tw: `@theme {
-      --color-primary: ${d.primary};
-      --color-primary-fg: ${fg};
-      --color-bg: ${d.bg};
-      --color-surface: ${d.surface};
-      --color-text: ${d.text};
-      --radius-base: ${d.radius}px;
-      --spacing-gap: ${d.gap}px;
-      }`
+  --color-primary: ${d.primary};
+  --color-primary-fg: ${fg};
+  --color-bg: ${d.bg};
+  --color-surface: ${d.surface};
+  --color-text: ${d.text};
+  --radius-base: ${d.radius}px;
+  --spacing-gap: ${d.gap}px;
+}`
 
     };
     s.getElementById('css-out').textContent = formats[this.fmt];
